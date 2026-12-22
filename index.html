@@ -82,6 +82,20 @@ main{padding-top:36px;max-width:780px}
 main h2{font-size:27px;line-height:1.15;margin:48px 0 8px;color:#fff;font-weight:900;padding-bottom:10px;border-bottom:1px solid var(--line)}
 main h3{font-size:20px;margin:32px 0 8px;color:var(--blue2)}
 main h4{font-size:16px;margin:22px 0 6px;color:#fff}
+.upd{margin:6px 0 2px;font-size:14px}
+.upd summary{list-style:none;cursor:pointer;display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:28px}
+.upd summary::-webkit-details-marker{display:none}
+.chip-u{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;background:#0d2d52;border:1px solid #1f5a96;color:#9fd0ff;font-weight:700;font-size:12.5px;letter-spacing:.2px}
+.chip-u.add{background:#0f3324;border-color:#22744e;color:#8fe3b8}
+.upd summary:hover .chip-u{border-color:var(--blue2)}
+.upd .more{color:var(--mute);font-size:12.5px}
+.upd[open] .more{display:none}
+.upd .was{margin-top:8px;padding:10px 12px;border-left:3px solid #3a3f47;background:#111215;border-radius:6px;color:#aab1bb;white-space:pre-line}
+.upd .was b{color:#e5e7ea;font-weight:700}
+.legis{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.legis a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .15s}
+.legis a:hover{border-color:var(--blue)}
+.legis a small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
 .art{margin:10px 0;padding:8px 40px 8px 12px;position:relative;border-radius:8px;border-left:2px solid transparent;color:#dfe3e8}
 .art:hover{background:var(--panel);border-left-color:var(--blue)}
 .art .n{font-weight:900;color:var(--blue2);text-decoration:none;margin-right:8px;white-space:nowrap}
@@ -169,6 +183,11 @@ footer img{height:22px;width:auto;opacity:.9}
     <p class="lede">The three documents people open most.</p>
     <div class="feature" id="feature"></div>
   </div>
+  <div class="band" style="padding-top:0" id="legis-sec">
+    <h2>Latest legislation</h2>
+    <p class="lede">Articles changed by motions passed at Axis’25, Axis’26, Momentum’26, the Extraordinary Budget meeting, Fusion’26 and Activate’26. Each one carries a badge in its document: open it to see the text before.</p>
+    <div class="legis" id="legis"></div>
+  </div>
   <div class="band" style="padding-top:0">
     <h2>All 22 documents</h2>
     <p class="lede">Every document is readable and searchable here. Each page links to its original PDF.</p>
@@ -207,28 +226,38 @@ function build(){
       s.id=slug(d.id,s.n); if(used[s.id])s.id+='-'+(++used[s.id]); else used[s.id]=1;
       for(const b of s.b){
         if(b.k==='a'){let id=slug(d.id,b.n); if(used[id])id+='-'+(++used[id]); else used[id]=1; b.id=id;}
-        const text=b.k==='t'?[b.cap,...b.rows.flat()].filter(x=>x&&x!=='all').join(' · '):b.x;
+        const text=b.k==='t'?[b.cap,...b.rows.flat()].filter(x=>x&&x!=='all').join(' · '):b.x+(b.upd?' '+b.upd.map(u=>u.kind+' at '+u.m+' '+(u.note||'')).join(' '):'');
         index.push({d,s,b,text,lo:(b.n?b.n+' ':'')+text.toLowerCase(),title:s.t.toLowerCase()});
       }
       byId[s.id]=d;
     }
     byId[d.id]=d;
   }
+  const L=[];data.forEach(d=>d.s.forEach(s=>s.b.forEach(b=>{if(b.upd)L.push({d,s,b,u:b.upd[b.upd.length-1]})})));
+  const order=["Activate’26","Fusion’26",'Extraordinary Budget LM',"Momentum’26","Axis’26","Axis’25"];
+  L.sort((a,b)=>order.indexOf(a.u.m)-order.indexOf(b.u.m));
+  $('legis').innerHTML=L.map(x=>'<a href="#'+(x.b.id||x.s.id)+'"><b>'+esc(x.d.short)+' · '+esc(x.b.n||x.s.n)+'</b> <span class="chip-u'+(x.u.kind==='Added'?' add':'')+'">'+esc(x.u.kind)+' at '+esc(x.u.m)+'</span><small>'+esc((x.b.x||'').slice(0,90))+'…</small></a>').join('');
   $('feature').innerHTML=['general','finance','membership'].map(id=>data.find(d=>d.id===id)).filter(Boolean).map(d=>'<a href="#'+d.id+'"><b>'+esc(d.short)+'</b><span>'+esc(d.sum)+'</span></a>').join('');
   $('st-s').textContent=data.reduce((n,d)=>n+d.s.length,0);$('st-a').textContent=data.reduce((n,d)=>n+d.s.reduce((m,s)=>m+s.b.filter(b=>b.k==='a').length,0),0).toLocaleString('en');
   document.querySelectorAll('[data-c]').forEach(e=>{const d=data.find(x=>x.id===e.dataset.c);if(d){const n=d.s.reduce((n,s)=>n+s.b.filter(b=>b.k==='a').length,0);e.textContent=n?n+' articles':d.s.length+' sections'}});
 }
 
+function upd(b){
+  if(!b.upd)return '';
+  const chips=b.upd.map(u=>'<span class="chip-u'+(u.kind==='Added'?' add':'')+'">'+esc(u.kind)+' at '+esc(u.m)+'</span>').join('');
+  const body=b.upd.map(u=>'<div class="was"><b>'+esc(u.kind)+' at '+esc(u.m)+'</b> ('+esc(u.d)+')'+(u.note?'\n'+esc(u.note):'')+(u.old?'\n<b>Text before:</b> '+linkify(u.old):'')+'</div>').join('');
+  return '<details class="upd"><summary>'+chips+'<span class="more">details</span></summary>'+body+'</details>';
+}
 function blocks(bs){
   let h='',ul=false;
   for(const b of bs){
-    if(b.k==='b'){if(!ul){h+='<ul>';ul=true}h+='<li>'+linkify(b.x)+'</li>';continue}
+    if(b.k==='b'){if(!ul){h+='<ul>';ul=true}h+='<li>'+linkify(b.x)+upd(b)+'</li>';continue}
     if(ul){h+='</ul>';ul=false}
-    if(b.k==='a')h+='<div class="art" id="'+b.id+'"><a class="n" href="#'+b.id+'">'+esc(b.n)+'</a>'+linkify(b.x)+'<button data-copy="'+b.id+'" aria-label="Copy link to '+esc(b.n)+'" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></div>';
+    if(b.k==='a')h+='<div class="art" id="'+b.id+'"><a class="n" href="#'+b.id+'">'+esc(b.n)+'</a>'+linkify(b.x)+upd(b)+'<button data-copy="'+b.id+'" aria-label="Copy link to '+esc(b.n)+'" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></div>';
     else if(b.k==='img')h+='<figure><img src="'+esc(b.src)+'" alt="Table from the PDF: '+esc(b.x.slice(0,300))+'" loading="lazy"><figcaption>Table shown as in the original PDF, page '+esc(b.page)+'</figcaption></figure>';
     else if(b.k==='h')h+='<h4>'+esc(b.x)+'</h4>';
     else if(b.k==='t')h+='<div class="tw"><table><caption>'+esc(b.cap)+'</caption><thead><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+(r[1]==='all'?'<td class="all" colspan="'+(b.head.length-1)+'">'+esc(r[2])+'</td>':r.slice(1).map(x=>'<td>'+(x?esc(x):'<span class="note">—</span>')+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>';
-    else h+='<p>'+linkify(b.x)+(b.ref?' <a href="#'+b.ref+'">Go to Finance 4.2 →</a>':'')+'</p>';
+    else h+='<p>'+linkify(b.x)+(b.ref?' <a href="#'+b.ref+'">Go to Finance 4.2 →</a>':'')+'</p>'+upd(b);
   }
   return h+(ul?'</ul>':'');
 }
