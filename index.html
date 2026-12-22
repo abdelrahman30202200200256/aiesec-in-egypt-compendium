@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIESEC in Egypt Compendium</title>
+<meta name="claude:search" content="A searchable web handbook of the AIESEC in Egypt compendium and its 22 documents. Readers search every article at once, browse each sub-document by section, and copy links to single rules. Bright blue header, white reading pages with a section menu, like an organisation's online rulebook or help centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1620);--ink:light-dark(#14212e,#e6edf4);--mute:light-dark(#5b6b7b,#97a8b8);--line:light-dark(#e3e9ef,#22313f);--blue:#037ef3;--deep:light-dark(#0262c2,#0a3a6b);--soft:light-dark(#eaf4fe,#122436);--hot:#f85a40;--mark:light-dark(#ffe9a8,#5a4a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lato,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;gap:16px;align-items:center;padding:10px max(16px,4vw);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.brand{color:#fff;text-decoration:none;font-weight:900;font-size:19px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand small{font-weight:400;opacity:.85;font-size:15px}
+.top .q{flex:1;max-width:520px;margin-left:auto;position:relative}
+input[type=search]{width:100%;height:44px;border-radius:22px;border:0;padding:0 18px 0 44px;font-size:16px;background:#fff;color:#14212e}
+.q svg{position:absolute;left:15px;top:13px;pointer-events:none}
+.hero{background:var(--blue);color:#fff;padding:clamp(36px,6vw,80px) max(16px,6vw) clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:900}
+.hero p{font-size:18px;margin:0 0 26px;max-width:36em;opacity:.95}
+.hero .q{position:relative;max-width:620px}
+.hero input[type=search]{height:58px;border-radius:29px;font-size:18px;padding-left:52px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.hero .q svg{left:19px;top:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.chips a:hover{background:rgba(255,255,255,.14)}
+.book{position:relative;height:300px}
+.page{position:absolute;inset:0;margin:auto;width:220px;height:290px;background:#fff;border-radius:6px;box-shadow:0 18px 40px rgba(0,40,90,.35);color:#14212e;padding:22px 20px;font-size:12px;line-height:1.5}
+.page b{display:block;color:var(--blue);font-size:15px;margin-bottom:8px}
+.page i{display:block;height:7px;background:#e3ecf5;border-radius:4px;margin:7px 0}
+.page em{font-style:normal;background:#ffe9a8;border-radius:3px;padding:0 3px}
+.p1{transform:translate(-70px,10px) rotate(-8deg);opacity:.7}
+.p2{transform:translate(70px,6px) rotate(7deg);opacity:.85}
+.p3{transform:translateY(-6px)}
+.band{padding:clamp(28px,4vw,56px) max(16px,6vw)}
+.band h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 26px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:28px 36px}
+.cat h3{font-size:14px;color:var(--mute);margin:0 0 8px;font-weight:700}
+.cat ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.cat li{border-bottom:1px solid var(--line)}
+.cat li a{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;text-decoration:none;color:var(--ink);min-height:44px;align-items:center}
+.cat li a span:last-child{font-size:13px;color:var(--mute);white-space:nowrap}
+.cat li a span:first-child{font-weight:700}
+.cat li a:hover span:first-child{color:var(--blue)}
+.feature{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:12px}
+.feature a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:10px;padding:22px;min-height:150px}
+.feature a b{display:block;font-size:21px;line-height:1.15;margin-bottom:8px;color:var(--deep)}
+.feature a span{color:var(--mute);font-size:15px}
+.doc{display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:0 max(16px,4vw) 80px;max-width:1240px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 64px);overflow:auto;padding:28px 0 28px}
+.side a{display:block;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:6px;font-size:14.5px;line-height:1.35}
+.side a.l1{font-weight:700;margin-top:12px}
+.side a.l2{padding-left:22px;color:var(--mute)}
+.side a:hover,.side a.on{background:var(--soft);color:var(--deep)}
+.back{font-size:14px !important;color:var(--blue) !important;margin-bottom:6px}
+main{padding-top:32px;max-width:760px}
+.dh{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:10px}
+.dh h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 10px}
+.dh p{margin:0 0 12px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);align-items:center}
+.meta a{font-weight:700}
+main h2{font-size:26px;line-height:1.15;margin:44px 0 6px;color:var(--deep)}
+main h3{font-size:19px;margin:30px 0 8px}
+main h4{font-size:16px;margin:22px 0 6px;color:var(--deep)}
+.art{margin:12px 0;padding:6px 10px 6px 0;position:relative;border-radius:6px}
+.art .n{font-weight:700;color:var(--blue);text-decoration:none;margin-right:6px;white-space:nowrap}
+.art button{position:absolute;right:-36px;top:6px;opacity:0;border:0;background:none;color:var(--mute);cursor:pointer;width:32px;height:32px;border-radius:6px}
+.art:hover button,.art button:focus-visible{opacity:1}
+.flash{animation:fl 2.2s ease-out}
+@keyframes fl{0%,40%{background:var(--mark);box-shadow:-10px 0 0 var(--mark)}100%{background:transparent;box-shadow:none}}
+figure{margin:16px 0 22px;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;overflow-x:auto}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:13px;color:#5b6b7b;margin-top:6px}
+main ul{margin:6px 0 12px;padding-left:22px}
+main li{margin:4px 0}
+main p{margin:10px 0}
+.tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+caption{text-align:left;font-weight:700;padding:12px 14px 4px}
+th,td{border-top:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--deep);white-space:nowrap}
+td:first-child{font-weight:700}
+td.all{text-align:center;background:light-dark(#f7fafd,#101d2a)}
+.toc{display:none}
+.res{padding:24px max(16px,6vw) 80px;max-width:900px}
+.res h2{font-size:24px;margin:0 0 4px}
+.res .lede{margin-bottom:18px}
+.hit{display:block;text-decoration:none;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+.hit small{display:block;color:var(--blue);font-weight:700;font-size:13.5px;margin-bottom:2px}
+.hit:hover p{color:var(--deep)}
+.hit p{margin:0}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.note{font-size:13.5px;color:var(--mute)}
+.load{padding:60px 6vw;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px max(16px,6vw);font-size:13.5px;color:var(--mute)}
+[hidden]{display:none !important}
+@media(max-width:900px){.doc{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.toc{display:block;margin:14px 0;border:1px solid var(--line);border-radius:8px;padding:10px 14px}.toc summary{font-weight:700;cursor:pointer;min-height:28px}.toc a{display:block;padding:7px 0;text-decoration:none}.toc a.l2{padding-left:16px;font-size:15px}.art button{position:static;opacity:1;vertical-align:middle;width:28px;height:28px}.hero{grid-template-columns:minmax(0,1fr)}.book{display:none}.feature{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brand small{display:none}.top{gap:10px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}*{transition:none !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">AIESEC in Egypt <small>Compendium</small></a>
+  <div class="q" id="topq" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input type="search" id="q2" placeholder="Search all rules" aria-label="Search all rules" autocomplete="off">
+  </div>
+</header>
+
+<section id="home">
+  <div class="hero">
+    <div>
+      <h1>Every rule of AIESEC in Egypt, one search away</h1>
+      <p>Search all 22 documents of the compendium at once, jump straight to the article you need, and share a link to it.</p>
+      <div class="q">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="q" placeholder="Try “quorum”, “re-budgeting” or “NPS survey”" aria-label="Search the compendium" autocomplete="off">
+      </div>
+      <div class="chips" id="chips">
+        <a href="#general-3-4">Quorum at NLMs</a>
+        <a href="#general-3-5">Voting powers</a>
+        <a href="#finance-1-2-3">Re-budgeting</a>
+        <a href="#finance-1-6-2">Cash flow every 72 hours</a>
+        <a href="#finance-4-1">OGX prices</a>
+        <a href="#membership-1-2-2-16">Quarterly membership criteria</a>
+        <a href="#localcommittees-3-1">Campus allocation</a>
+        <a href="#compliance-2">ECB sanctions</a>
+        <a href="#efb-5-1">EFB submissions</a>
+      </div>
+    </div>
+    <div class="book" aria-hidden="true">
+      <div class="page p1"><b>Finance</b><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:85%"></i></div>
+      <div class="page p2"><b>Membership</b><i></i><i style="width:70%"></i><i></i><i style="width:90%"></i><i style="width:50%"></i></div>
+      <div class="page p3"><b>3.4 Quorum</b>The quorum for Plenary Session at NLMs shall be <em>two-thirds (2/3)</em> of the voting member LCs and the MC attending the NLM.<i style="margin-top:14px"></i><i style="width:75%"></i><i></i><i style="width:60%"></i></div>
+    </div>
+  </div>
+  <div class="band">
+    <h2>Start here</h2>
+    <p class="lede">The three documents people open most.</p>
+    <div class="feature" id="feature"></div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <h2>All 22 documents</h2>
+    <p class="lede">Every document is readable and searchable here. Each page links to its original PDF.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section id="results" class="res" hidden aria-live="polite"></section>
+<section id="docview" hidden></section>
+<div class="load" id="load">Loading the compendium…</div>
+
+<footer>Text taken from the official PDFs in the AIESEC in Egypt compendium folder. Where this page and the PDF differ, the PDF is the reference.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const DOCS=[
+ ['Governance',[['general','General Compendium'],['localcommittees','Local Committees'],['subcommittees','National Sub-Committees'],['nlms','NLMs, Minuting & Virtual Legislations'],['elections','Application, Selection, Election'],['legislative','National-Local Legislative Booklet']]],
+ ['Finance & growth',[['finance','Finance Sub-Document'],['efb','Egypt Finance Board (EFB)'],['expansion','Expansion Model'],['partnerships','Partnerships Development']]],
+ ['Exchange & events',[['exchange','Exchange Regulations'],['ecb','National ECB Guidelines'],['conferences','Conferences & National Meetings']]],
+ ['People & brand',[['membership','Membership Sub-Document'],['member','AIESEC Member'],['brand','Brand Guidelines'],['pr','PR Sub-Document']]],
+ ['Ethics & compliance',[['ethics','Code of Ethics & Anti-Harassment Protocol'],['whistleblowing','Whistleblowing'],['gdpr','GDPR Sub-Document'],['ethicsreport','Code of Ethics Report Template'],['compliance','Compliance Matrix']]]];
+const drive=id=>'https://drive.google.com/file/d/'+id+'/view';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+(u.length>48?u.slice(0,45)+'…':u)+'</a>');
+const $=id=>document.getElementById(id);
+const slug=(d,n)=>d+'-'+String(n).replace(/[^0-9]+/g,'-').replace(/^-|-$/g,'');
+let data=[],index=[],byId={};
+
+document.getElementById('cats').innerHTML=DOCS.map(([c,list])=>'<div class="cat"><h3>'+c+'</h3><ul>'+list.map(([id,t])=>'<li><a href="#'+id+'"><span>'+t+'</span><span class="cnt" data-c="'+id+'"></span></a></li>').join('')+'</ul></div>').join('');
+
+function build(){
+  for(const d of data){
+    const used={};
+    for(const s of d.s){
+      s.id=slug(d.id,s.n); if(used[s.id])s.id+='-'+(++used[s.id]); else used[s.id]=1;
+      for(const b of s.b){
+        if(b.k==='a'){let id=slug(d.id,b.n); if(used[id])id+='-'+(++used[id]); else used[id]=1; b.id=id;}
+        const text=b.k==='t'?[b.cap,...b.rows.flat()].filter(x=>x&&x!=='all').join(' · '):b.x;
+        index.push({d,s,b,text,lo:(b.n?b.n+' ':'')+text.toLowerCase(),title:s.t.toLowerCase()});
+      }
+      byId[s.id]=d;
+    }
+    byId[d.id]=d;
+  }
+  $('feature').innerHTML=['general','finance','membership'].map(id=>data.find(d=>d.id===id)).filter(Boolean).map(d=>'<a href="#'+d.id+'"><b>'+esc(d.short)+'</b><span>'+esc(d.sum)+'</span></a>').join('');
+  document.querySelectorAll('[data-c]').forEach(e=>{const d=data.find(x=>x.id===e.dataset.c);if(d)e.textContent=d.s.reduce((n,s)=>n+s.b.filter(b=>b.k==='a').length,0)+' articles'});
+}
+
+function blocks(bs){
+  let h='',ul=false;
+  for(const b of bs){
+    if(b.k==='b'){if(!ul){h+='<ul>';ul=true}h+='<li>'+linkify(b.x)+'</li>';continue}
+    if(ul){h+='</ul>';ul=false}
+    if(b.k==='a')h+='<div class="art" id="'+b.id+'"><a class="n" href="#'+b.id+'">'+esc(b.n)+'</a>'+linkify(b.x)+'<button data-copy="'+b.id+'" aria-label="Copy link to '+esc(b.n)+'" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></div>';
+    else if(b.k==='img')h+='<figure><img src="'+esc(b.src)+'" alt="Table from the PDF: '+esc(b.x.slice(0,300))+'" loading="lazy"><figcaption>Table shown as in the original PDF, page '+esc(b.page)+'</figcaption></figure>';
+    else if(b.k==='h')h+='<h4>'+esc(b.x)+'</h4>';
+    else if(b.k==='t')h+='<div class="tw"><table><caption>'+esc(b.cap)+'</caption><thead><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+(r[1]==='all'?'<td class="all" colspan="'+(b.head.length-1)+'">'+esc(r[2])+'</td>':r.slice(1).map(x=>'<td>'+(x?esc(x):'<span class="note">—</span>')+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>';
+    else h+='<p>'+linkify(b.x)+(b.ref?' <a href="#'+b.ref+'">Go to Finance 4.2 →</a>':'')+'</p>';
+  }
+  return h+(ul?'</ul>':'');
+}
+
+let shown='';
+function showDoc(d){
+  if(shown===d.id)return; shown=d.id;
+  const nav=d.s.map(s=>'<a class="l'+s.l+'" href="#'+s.id+'">'+esc(s.n)+' '+esc(s.t)+'</a>').join('');
+  $('docview').innerHTML='<div class="doc"><nav class="side" id="side" aria-label="Sections"><a class="back" href="#home">← All documents</a>'+nav+'</nav><main><div class="dh"><h1>'+esc(d.t)+'</h1><p>'+esc(d.sum)+'</p><div class="meta">'+(d.rev==='See PDF'?'':d.rev==='Template'?'<span>Template</span>':'<span>Last revised: '+esc(d.rev)+'</span>')+'<a href="'+drive(d.pdf)+'" target="_blank" rel="noopener">Open original PDF ↗</a></div></div><details class="toc"><summary>Contents</summary>'+nav+'</details>'+
+   d.s.map(s=>(s.l===1?'<h2 id="'+s.id+'">':'<h3 id="'+s.id+'">')+esc(s.n)+' '+esc(s.t)+(s.l===1?'</h2>':'</h3>')+blocks(s.b)).join('')+'</main></div>';
+  spy();
+}
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  $('results').hidden=true;$('q').value='';$('q2').value='';
+  if(!h||h==='home'||!data.length){$('home').hidden=false;$('docview').hidden=true;$('topq').hidden=true;window.scrollTo(0,0);return}
+  const doc=data.find(d=>h===d.id||h.startsWith(d.id+'-'));
+  if(!doc){$('home').hidden=false;$('docview').hidden=true;return}
+  $('home').hidden=true;$('docview').hidden=false;$('topq').hidden=false;
+  showDoc(doc);
+  const el=h===doc.id?null:document.getElementById(h);
+  if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}else window.scrollTo(0,0);
+}
+
+let so;
+function spy(){
+  if(so)so.disconnect();
+  const links=[...document.querySelectorAll('#side a[href^="#"]')];
+  so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-70px 0px -75% 0px'});
+  document.querySelectorAll('main h2,main h3').forEach(x=>so.observe(x));
+}
+
+function search(q){
+  const terms=q.toLowerCase().split(/\s+/).filter(t=>t.length>1);
+  const box=$('results');
+  if(!terms.length){box.hidden=true;if(!location.hash||location.hash==='#home'){$('home').hidden=false}else{$('docview').hidden=false}return}
+  const hits=[];
+  for(const it of index){
+    if(!terms.every(t=>it.lo.includes(t)||it.title.includes(t)))continue;
+    let sc=0;for(const t of terms){if(it.title.includes(t))sc+=5;sc+=it.lo.split(t).length-1}
+    if(it.b.k==='a')sc+=1;
+    hits.push([sc,it]);
+  }
+  hits.sort((a,b)=>b[0]-a[0]);
+  const re=new RegExp('('+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  const snip=t=>{const lo=t.toLowerCase();let i=Math.min(...terms.map(x=>{const k=lo.indexOf(x);return k<0?1e9:k}));if(i===1e9)i=0;const a=Math.max(0,i-80);return(a?'…':'')+esc(t.slice(a,a+260)).replace(re,'<mark>$1</mark>')+(t.length>a+260?'…':'')};
+  const target=it=>it.b.id||(it.b.k==='t'?(it.s.b.find(x=>x.id)||it.s).id:it.s.id);
+  box.innerHTML='<h2>'+(hits.length?hits.length+' result'+(hits.length>1?'s':''):'No results')+' for “'+esc(q)+'”</h2><p class="lede">'+(hits.length?'Best matches first, across all 22 documents.':'Try a shorter word, or check the PDFs listed on the home page.')+'</p>'+
+   hits.slice(0,80).map(([,it])=>'<a class="hit" href="#'+target(it)+'"><small>'+esc(it.d.short)+' · '+esc(it.s.n)+' '+esc(it.s.t)+(it.b.n?' · '+esc(it.b.n):'')+'</small><p>'+snip(it.text)+'</p></a>').join('');
+  box.hidden=false;$('home').hidden=true;$('docview').hidden=true;$('topq').hidden=false;
+}
+
+let tq;
+for(const id of ['q','q2']){
+  $(id).addEventListener('input',e=>{const v=e.target.value;for(const o of ['q','q2'])if(o!==id)$(o).value=v;clearTimeout(tq);tq=setTimeout(()=>search(v),120)});
+  $(id).addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';search('')}});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');
+  if(b){const url=location.href.split('#')[0]+'#'+b.dataset.copy;
+    Promise.resolve().then(()=>navigator.clipboard.writeText(url)).then(()=>toast('Link copied'),()=>toast('Copy blocked: '+url));return}
+  if(e.target.closest('.hit')){$('q').value='';$('q2').value='';}
+  if(e.target.closest('.toc a')){e.target.closest('details').open=false}
+});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#results',index.map(it=>({Document:it.d.t,Section:it.s.n+' '+it.s.t,Article:it.b.n||'',Text:it.text}))));
+
+fetch('data.json').then(r=>r.json()).then(j=>{data=j;build();$('load').hidden=true;route()}).catch(()=>{$('load').textContent='The compendium text could not be loaded. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
