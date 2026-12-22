@@ -327,7 +327,7 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on'
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#results',index.map(it=>({Document:it.d.t,Section:it.s.n+' '+it.s.t,Article:it.b.n||'',Text:it.text}))));
 
-fetch('data.json').then(r=>r.json()).then(j=>{data=j;build();$('load').hidden=true;route()}).catch(()=>{$('load').textContent='The compendium text could not be loaded. Reload the page to try again.'});
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{data=j;build();$('load').hidden=true;route()}).catch(()=>{$('load').textContent='The compendium text could not be loaded. Reload the page to try again.'});
 }
 </script>
 </body>
