@@ -190,7 +190,7 @@ footer img{height:22px;width:auto;opacity:.9}
   </div>
   <div class="band" style="padding-top:0">
     <h2>All 22 documents</h2>
-    <p class="lede">Every document is readable and searchable here. Each page links to its original PDF.</p>
+    <p class="lede">Every document is readable and searchable here.</p>
     <div class="cats" id="cats"></div>
   </div>
 </section>
@@ -199,7 +199,7 @@ footer img{height:22px;width:auto;opacity:.9}
 <section id="docview" hidden></section>
 <div class="load" id="load">Loading the compendium…</div>
 
-<footer><img src="img/aiesec-logo.png" alt="AIESEC" width="104" height="22"><span>Text taken from the official PDFs in the AIESEC in Egypt compendium folder. Where this page and the PDF differ, the PDF is the reference.</span></footer>
+<footer><img src="img/aiesec-logo.png" alt="AIESEC" width="104" height="22"><span>The official compendium of AIESEC in Egypt, including the motions passed at legislative meetings.</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -210,7 +210,7 @@ const DOCS=[
  ['Exchange & events',[['exchange','Exchange Regulations'],['ecb','National ECB Guidelines'],['conferences','Conferences & National Meetings']]],
  ['People & brand',[['membership','Membership Sub-Document'],['member','AIESEC Member'],['brand','Brand Guidelines'],['pr','PR Sub-Document']]],
  ['Ethics & compliance',[['ethics','Code of Ethics & Anti-Harassment Protocol'],['whistleblowing','Whistleblowing'],['gdpr','GDPR Sub-Document'],['ethicsreport','Code of Ethics Report Template'],['compliance','Compliance Matrix']]]];
-const drive=id=>'https://drive.google.com/file/d/'+id+'/view';
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+(u.length>48?u.slice(0,45)+'…':u)+'</a>');
 const $=id=>document.getElementById(id);
@@ -254,7 +254,7 @@ function blocks(bs){
     if(b.k==='b'){if(!ul){h+='<ul>';ul=true}h+='<li>'+linkify(b.x)+upd(b)+'</li>';continue}
     if(ul){h+='</ul>';ul=false}
     if(b.k==='a')h+='<div class="art" id="'+b.id+'"><a class="n" href="#'+b.id+'">'+esc(b.n)+'</a>'+linkify(b.x)+upd(b)+'<button data-copy="'+b.id+'" aria-label="Copy link to '+esc(b.n)+'" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></div>';
-    else if(b.k==='img')h+='<figure><img src="'+esc(b.src)+'" alt="Table from the PDF: '+esc(b.x.slice(0,300))+'" loading="lazy"><figcaption>Table shown as in the original PDF, page '+esc(b.page)+'</figcaption></figure>';
+    else if(b.k==='img')h+='<figure><img src="'+esc(b.src)+'" alt="Table: '+esc(b.x.slice(0,300))+'" loading="lazy"></figure>';
     else if(b.k==='h')h+='<h4>'+esc(b.x)+'</h4>';
     else if(b.k==='t')h+='<div class="tw"><table><caption>'+esc(b.cap)+'</caption><thead><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+(r[1]==='all'?'<td class="all" colspan="'+(b.head.length-1)+'">'+esc(r[2])+'</td>':r.slice(1).map(x=>'<td>'+(x?esc(x):'<span class="note">—</span>')+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>';
     else h+='<p>'+linkify(b.x)+(b.ref?' <a href="#'+b.ref+'">Go to Finance 4.2 →</a>':'')+'</p>'+upd(b);
@@ -266,7 +266,7 @@ let shown='';
 function showDoc(d){
   if(shown===d.id)return; shown=d.id;
   const nav=d.s.map(s=>'<a class="l'+s.l+'" href="#'+s.id+'">'+esc(s.n)+' '+esc(s.t)+'</a>').join('');
-  $('docview').innerHTML='<div class="doc"><nav class="side" id="side" aria-label="Sections"><a class="back" href="#home">← All documents</a>'+nav+'</nav><main><div class="dh"><h1>'+esc(d.t)+'</h1><p>'+esc(d.sum)+'</p><div class="meta">'+(d.rev==='See PDF'?'':d.rev==='Template'?'<span>Template</span>':'<span>Last revised: '+esc(d.rev)+'</span>')+'<a href="'+drive(d.pdf)+'" target="_blank" rel="noopener">Open original PDF ↗</a></div></div><details class="toc"><summary>Contents</summary>'+nav+'</details>'+
+  $('docview').innerHTML='<div class="doc"><nav class="side" id="side" aria-label="Sections"><a class="back" href="#home">← All documents</a>'+nav+'</nav><main><div class="dh"><h1>'+esc(d.t)+'</h1><p>'+esc(d.sum)+'</p><div class="meta">'+((!d.rev||d.rev==='See PDF')?'':d.rev==='Template'?'<span>Template</span>':'<span>Last revised: '+esc(d.rev)+'</span>')+'</div></div><details class="toc"><summary>Contents</summary>'+nav+'</details>'+
    d.s.map(s=>(s.l===1?'<h2 id="'+s.id+'">':'<h3 id="'+s.id+'">')+esc(s.n)+' '+esc(s.t)+(s.l===1?'</h2>':'</h3>')+blocks(s.b)).join('')+'</main></div>';
   spy();
 }
