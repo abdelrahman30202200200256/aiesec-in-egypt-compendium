@@ -1,0 +1,1 @@
+# aiesec-egypt-compendium
