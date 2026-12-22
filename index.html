@@ -92,10 +92,37 @@ main h4{font-size:16px;margin:22px 0 6px;color:#fff}
 .upd[open] .more{display:none}
 .upd .was{margin-top:8px;padding:10px 12px;border-left:3px solid #3a3f47;background:#111215;border-radius:6px;color:#aab1bb;white-space:pre-line}
 .upd .was b{color:#e5e7ea;font-weight:700}
-.legis{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.legis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}.legis a{min-width:0;overflow-wrap:anywhere}
 .legis a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .15s}
 .legis a:hover{border-color:var(--blue)}
 .legis a small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;counter-reset:none}
+.nums a{display:grid;grid-template-columns:54px 1fr;gap:4px 14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:76px;transition:border-color .15s,transform .15s}
+.nums a:hover{border-color:var(--blue);transform:translateY(-2px)}
+.nums .no{grid-row:span 2;font-size:28px;font-weight:900;color:var(--blue2);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.nums b{font-size:16px;line-height:1.25;color:#fff}
+.nums small{font-size:13px;color:var(--mute)}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#9fd0ff;font-weight:700;margin:0 0 10px}
+.kick span{color:#fff;opacity:.55;margin:0 8px}
+.docno{display:inline-block;font-size:13px;font-weight:700;color:#c3c9d1;margin:0 0 6px}
+.dc{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14.5px}
+.dc summary{cursor:pointer;padding:12px 16px;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.dc summary::-webkit-details-marker{display:none}
+.dc summary::after{content:'+';color:var(--blue2);font-size:20px;font-weight:400}
+.dc[open] summary::after{content:'–'}
+.dc .in{padding:0 16px 14px}
+.dc h5{margin:12px 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.dc table{width:100%;border-collapse:collapse}
+.dc th,.dc td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.dc th{color:#9fd0ff;font-weight:700;background:#0d1a2b}
+.dc .fld{width:38%;color:var(--mute)}
+.art{display:grid;grid-template-columns:var(--nw,5.4em) minmax(0,1fr);column-gap:14px}
+.art.w2{--nw:7.4em}
+.art .n{margin-right:0;text-align:left}
+.art .tx{min-width:0;overflow-wrap:anywhere}main a{overflow-wrap:anywhere}
+main .art+ul,main ul{margin-left:calc(5.4em + 26px)}
+main h2 .sn,main h3 .sn{color:var(--blue2);margin-right:12px}
+@media(max-width:600px){.art{display:block}.art .n{margin-right:8px}.art .tx{display:inline}main ul,main .art+ul{margin-left:0}.dc{overflow-x:auto}}
 .art{margin:10px 0;padding:8px 40px 8px 12px;position:relative;border-radius:8px;border-left:2px solid transparent;color:#dfe3e8}
 .art:hover{background:var(--panel);border-left-color:var(--blue)}
 .art .n{font-weight:900;color:var(--blue2);text-decoration:none;margin-right:8px;white-space:nowrap}
@@ -189,9 +216,9 @@ footer img{height:22px;width:auto;opacity:.9}
     <div class="legis" id="legis"></div>
   </div>
   <div class="band" style="padding-top:0">
-    <h2>All 22 documents</h2>
+    <h2>National Compendium · 22 documents</h2>
     <p class="lede">Every document is readable and searchable here.</p>
-    <div class="cats" id="cats"></div>
+    <div class="nums" id="cats"></div>
   </div>
 </section>
 
@@ -217,7 +244,6 @@ const $=id=>document.getElementById(id);
 const slug=(d,n)=>d+'-'+String(n).replace(/[^0-9]+/g,'-').replace(/^-|-$/g,'');
 let data=[],index=[],byId={};
 
-document.getElementById('cats').innerHTML=DOCS.map(([c,list])=>'<div class="cat"><h3>'+c+'</h3><ul>'+list.map(([id,t])=>'<li><a href="#'+id+'"><span>'+t+'</span><span class="cnt" data-c="'+id+'"></span></a></li>').join('')+'</ul></div>').join('');
 
 function build(){
   for(const d of data){
@@ -237,9 +263,11 @@ function build(){
   const order=["Activate’26","Fusion’26",'Extraordinary Budget LM',"Momentum’26","Axis’26","Axis’25"];
   L.sort((a,b)=>order.indexOf(a.u.m)-order.indexOf(b.u.m));
   $('legis').innerHTML=L.map(x=>'<a href="#'+(x.b.id||x.s.id)+'"><b>'+esc(x.d.short)+' · '+esc(x.b.n||x.s.n)+'</b> <span class="chip-u'+(x.u.kind==='Added'?' add':'')+'">'+esc(x.u.kind)+' at '+esc(x.u.m)+'</span><small>'+esc((x.b.x||'').slice(0,90))+'…</small></a>').join('');
+  const pad=n=>String(n).padStart(2,'0');
+  $('cats').innerHTML=data.map(d=>'<a href="#'+d.id+'"><span class="no">'+pad(d.no)+'</span><b>'+esc(d.t)+'</b><small class="cnt" data-c="'+d.id+'"></small></a>').join('');
   $('feature').innerHTML=['general','finance','membership'].map(id=>data.find(d=>d.id===id)).filter(Boolean).map(d=>'<a href="#'+d.id+'"><b>'+esc(d.short)+'</b><span>'+esc(d.sum)+'</span></a>').join('');
   $('st-s').textContent=data.reduce((n,d)=>n+d.s.length,0);$('st-a').textContent=data.reduce((n,d)=>n+d.s.reduce((m,s)=>m+s.b.filter(b=>b.k==='a').length,0),0).toLocaleString('en');
-  document.querySelectorAll('[data-c]').forEach(e=>{const d=data.find(x=>x.id===e.dataset.c);if(d){const n=d.s.reduce((n,s)=>n+s.b.filter(b=>b.k==='a').length,0);e.textContent=n?n+' articles':d.s.length+' sections'}});
+  document.querySelectorAll('[data-c]').forEach(e=>{const d=data.find(x=>x.id===e.dataset.c);if(d){const n=d.s.reduce((n,s)=>n+s.b.filter(b=>b.k==='a').length,0);e.textContent=n?n+' articles':d.s.length+(d.s.length===1?' section':' sections')}});
 }
 
 function upd(b){
@@ -253,7 +281,7 @@ function blocks(bs){
   for(const b of bs){
     if(b.k==='b'){if(!ul){h+='<ul>';ul=true}h+='<li>'+linkify(b.x)+upd(b)+'</li>';continue}
     if(ul){h+='</ul>';ul=false}
-    if(b.k==='a')h+='<div class="art" id="'+b.id+'"><a class="n" href="#'+b.id+'">'+esc(b.n)+'</a>'+linkify(b.x)+upd(b)+'<button data-copy="'+b.id+'" aria-label="Copy link to '+esc(b.n)+'" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></div>';
+    if(b.k==='a')h+='<div class="art'+(String(b.n).length>8?' w2':'')+'" id="'+b.id+'"><a class="n" href="#'+b.id+'">'+esc(b.n)+'</a><div class="tx">'+linkify(b.x)+upd(b)+'</div><button data-copy="'+b.id+'" aria-label="Copy link to '+esc(b.n)+'" title="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></div>';
     else if(b.k==='img')h+='<figure><img src="'+esc(b.src)+'" alt="Table: '+esc(b.x.slice(0,300))+'" loading="lazy"></figure>';
     else if(b.k==='h')h+='<h4>'+esc(b.x)+'</h4>';
     else if(b.k==='t')h+='<div class="tw"><table><caption>'+esc(b.cap)+'</caption><thead><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+(r[1]==='all'?'<td class="all" colspan="'+(b.head.length-1)+'">'+esc(r[2])+'</td>':r.slice(1).map(x=>'<td>'+(x?esc(x):'<span class="note">—</span>')+'</td>').join(''))+'</tr>').join('')+'</tbody></table></div>';
@@ -263,11 +291,16 @@ function blocks(bs){
 }
 
 let shown='';
+function dcBox(d){
+  const c=d.dc||{rev:[]};const r=c.rev;const role=r.some(x=>x.role);
+  return '<details class="dc"><summary>Document Control</summary><div class="in"><h5>Document information</h5><table><tr><td class="fld">Foundation name</td><td>AIESEC in Egypt</td></tr><tr><td class="fld">Document name</td><td>'+esc(c.name||d.t)+'</td></tr><tr><td class="fld">Document number</td><td>'+String(d.no).padStart(2,'0')+' of 22</td></tr></table><h5>Revision history</h5>'+
+   (r.length?'<table><tr><th>Date</th><th>Author</th><th>Conference</th>'+(role?'<th>Role</th>':'')+'</tr>'+r.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.author)+'</td><td>'+esc(x.conf)+'</td>'+(role?'<td>'+esc(x.role)+'</td>':'')+'</tr>').join('')+'</table>':'<p class="note" style="margin:4px 0">The original document has no revision history.</p>')+'</div></details>';
+}
 function showDoc(d){
   if(shown===d.id)return; shown=d.id;
   const nav=d.s.map(s=>'<a class="l'+s.l+'" href="#'+s.id+'">'+esc(s.n)+' '+esc(s.t)+'</a>').join('');
-  $('docview').innerHTML='<div class="doc"><nav class="side" id="side" aria-label="Sections"><a class="back" href="#home">← All documents</a>'+nav+'</nav><main><div class="dh"><h1>'+esc(d.t)+'</h1><p>'+esc(d.sum)+'</p><div class="meta">'+((!d.rev||d.rev==='See PDF')?'':d.rev==='Template'?'<span>Template</span>':'<span>Last revised: '+esc(d.rev)+'</span>')+'</div></div><details class="toc"><summary>Contents</summary>'+nav+'</details>'+
-   d.s.map(s=>(s.l===1?'<h2 id="'+s.id+'">':'<h3 id="'+s.id+'">')+esc(s.n)+' '+esc(s.t)+(s.l===1?'</h2>':'</h3>')+blocks(s.b)).join('')+'</main></div>';
+  $('docview').innerHTML='<div class="doc"><nav class="side" id="side" aria-label="Sections"><a class="back" href="#home">← All documents</a><div class="docno" style="padding:4px 10px">'+String(d.no).padStart(2,'0')+' · '+esc(d.t)+'</div>'+nav+'</nav><main><div class="dh"><p class="kick">AIESEC in Egypt<span>·</span>National Compendium</p><span class="docno">Document '+String(d.no).padStart(2,'0')+'</span><h1>'+esc(d.t)+'</h1><p>'+esc(d.sum)+'</p><div class="meta">'+((!d.rev||d.rev==='See PDF')?'':d.rev==='Template'?'<span>Template</span>':'<span>Last revised: '+esc(d.rev)+'</span>')+'</div></div>'+dcBox(d)+'<details class="toc"><summary>Contents</summary>'+nav+'</details>'+
+   d.s.map(s=>(s.l===1?'<h2 id="'+s.id+'">':'<h3 id="'+s.id+'">')+'<span class="sn">'+esc(s.n)+'</span>'+esc(s.t)+(s.l===1?'</h2>':'</h3>')+blocks(s.b)).join('')+'</main></div>';
   spy();
 }
 
